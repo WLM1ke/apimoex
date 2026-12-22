@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "apimoex"
-version = "1.6.0"
+version = "1.6.1"
 description = "MOEX ISS API"
 authors = [{ name = "Mikhail Korotkov aka WLMike", email = "wlmike@gmail.com" }]
 readme = "README.rst"

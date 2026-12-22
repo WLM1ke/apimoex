@@ -1,12 +1,17 @@
 Список изменений
 ================
 
+1.6.1 (2026-12-22)
+------------------
+* Обновлены зависимости
+
 1.6.0 (2026-11-24)
 ------------------
 * Минимальная версия Python 3.15
 * Переход с go-task на mise, с pyright на basedpyright
 * Обновлены зависимости
-* Добавлены типы Table, TableRow, TablesDict, WebQuery и Interval
+* Добавлены типы Interval, BoardTable, EngineTable и ReferencePlaceholder
+* Типы Table, TableRow, TablesDict, WebQuery и Values перенесены в apimoex.types
 * Добавлена иерархия исключений и проверка структуры ответа MOEX ISS
 
 1.5.0 (2026-06-05)
@@ -21,7 +26,7 @@
 * Минимальная версия Python 3.10
 * Обновлены зависимости
 * Переход на rye, ruff и pyright
-* Добавлен volume с запросы свечек
+* Добавлен volume в запросы свечек
 
 1.3.0 (2023-04-20)
 ------------------
