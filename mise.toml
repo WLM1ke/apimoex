@@ -69,7 +69,9 @@ description = "Update the html docs"
 run = "uv run sphinx-build -M html docs docs/build"
 
 [tasks.publish]
-description = "Publish to pypi"
-usage = 'arg "<token>" help="PyPI API token"'
+description = "Publish to PyPI using the token stored in the macOS Keychain"
 depends = ["lint", "docs"]
-run = ["uv build --clear", 'uv publish --token "${usage_token?}"']
+run = [
+    "uv build --clear",
+    'UV_PUBLISH_TOKEN="$(security find-generic-password -a "$USER" -s pypi-token -w)" || { echo "PyPI token not found in macOS Keychain (service pypi-token); store the full PyPI token non-interactively (the interactive security -w prompt truncates long tokens)" >&2; exit 1; }; [ "${#UV_PUBLISH_TOKEN}" -ge 150 ] || { echo "PyPI token stored in macOS Keychain (service pypi-token) is too short (${#UV_PUBLISH_TOKEN} chars); re-save the full token non-interactively" >&2; exit 1; }; export UV_PUBLISH_TOKEN; uv publish',
+]
